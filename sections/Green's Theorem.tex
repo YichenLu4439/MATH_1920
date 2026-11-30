@@ -4,20 +4,23 @@
 \subsection{From Circulation to a Double Integral}
 
 \begin{problem}{Warmup: Two Counterclockwise Curves}{green_warmup}
-Evaluate (a) $\oint_{\partial Q}\ang{0,x}\cdot\dd{\vv{r}}$ for the unit square $Q = [0,1]^2$, and (b) $\oint_C\ang{-y,x}\cdot\dd{\vv{r}}$ for the unit circle $C$. Both boundaries are counterclockwise.
+\textbf{(a)} Evaluate $\displaystyle\oint_{\partial Q}\ang{0,x}\cdot\dd{\vv{r}}$ for the counterclockwise boundary of $Q = [0,1]^2$.\\[0.2em]
+\textbf{(b)} Evaluate $\displaystyle\oint_C\ang{-y,x}\cdot\dd{\vv{r}}$ for the counterclockwise unit circle $C$.
 \end{problem}
 \begin{sol}
-\textbf{(a)} The integrand is $x\,\dd{y}$. Horizontal edges contribute zero. On the right edge $x = 1$ and $y$ increases from $0$ to $1$; on the left edge $x = 0$. Thus
+\doublespacing
+\textbf{(a)} Along $\vv{r}(t) = \ang{x(t),y(t)}$, we have $\dd{\vv{r}} = \vv{r}'(t)\,\dd{t} = \ang{\dd{x},\dd{y}}$. Dotting with $\ang{0,x}$ gives $0\,\dd{x} + x\,\dd{y} = x\,\dd{y}$. On the horizontal edges, $y$ is constant, so $\dd{y} = 0$. Counterclockwise, the right edge ($x = 1$) goes up and the left edge ($x = 0$) goes down.
 \[
-    \oint_{\partial Q}x\,\dd{y} = \int_0^1 1\,\dd{y} = \boxed{1}.
+    \oint_{\partial Q} x\,\dd{y} = \int_0^1 1\,\dd{y} + \int_1^0 0\,\dd{y} = \boxed{1}.
 \]
-\textbf{(b)} Set $\vv{r}(t) = \ang{\cos t,\sin t}$, $0 \le t \le 2\pi$. Then
+\textbf{(b)} Take $\vv{r}(t) = \ang{\cos t,\sin t}$ for $0 \le t \le 2\pi$. Differentiating $\vv{r}$ and substituting it into $\vv{F} = \ang{-y,x}$ give $\vv{r}'(t) = \vv{F}(\vv{r}(t)) = \ang{-\sin t,\cos t}$. Hence
 \[
-    \vv{F}(\vv{r}(t)) = \ang{-\sin t,\cos t} = \vv{r}'(t),\qquad
-    \oint_C\vv{F}\cdot\dd{\vv{r}} = \int_0^{2\pi}1\,\dd{t} = \boxed{2\pi}.
+    \oint_C\vv{F}\cdot\dd{\vv{r}} = \int_0^{2\pi}\vv{F}(\vv{r}(t))\cdot\vv{r}'(t)\,\dd{t}
+    = \int_0^{2\pi}(\sin^2 t + \cos^2 t)\,\dd{t} = \boxed{2\pi}.
 \]
 \end{sol}
 
+\newpage
 \begin{theorem}{Green's Theorem: Circulation Form}{green}
 Let $\mathcal{D} \subset \mathbb{R}^2$ be a bounded region with a positively oriented, piecewise smooth boundary $\partial\mathcal{D}$. Suppose $\vv{F} = \ang{P,Q}$ has continuous first partial derivatives on an open set containing $\overline{\mathcal{D}}$. Then
 \[
@@ -30,7 +33,6 @@ Positive orientation keeps the region on your left: an outer boundary is counter
 
 The \textbf{scalar curl}, $\operatorname{curl}_z\vv{F} = Q_x - P_y$, is the $z$-component of $\nabla \times \ang{P,Q,0}$. It measures signed circulation per unit area in the small-region limit. The warmup curls are $1$ and $2$, so the integrals equal $1$ times the square's area and $2$ times the disk's area.
 
-\newpage
 \subsection{Why Green's Theorem Works}
 
 \textbf{Step 1: a rectangle.}
@@ -49,6 +51,7 @@ The fundamental theorem of calculus gives each second equality. Adding and using
     = \iint_{\mathcal{R}}(Q_x - P_y)\,\dd{A}.
 \]
 
+\newpage
 \textbf{Step 2: cancellation of interior edges.}
 Subdivide a region into smaller pieces and orient each boundary counterclockwise. An interior edge is traversed once in each direction, so its two line integrals cancel. Only the outer boundary and any hole boundaries remain.
 
@@ -215,3 +218,95 @@ Subtracting this added contribution gives
 \end{tikzpicture}
 \end{center}
 
+\newpage
+% Based on Class 35, Section 18.1 of the lecture handout.
+\subsection{Green's Theorem on Regions with Holes}
+
+Positive orientation keeps the region on your left. The outer boundary runs counterclockwise and each hole boundary runs clockwise. The field must be $C^1$ on a neighborhood of the closed region. A singularity strictly inside a hole is allowed.
+
+\begin{problem}{A Region with Two Holes}{green_two_holes}
+The three curves shown are all drawn counterclockwise. Express the integral of $\operatorname{curl}_z\vv{F}$ over $\mathcal{D}$ using the three line integrals.
+\end{problem}
+
+{\centering
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.78]
+    % All arrows show the given directions, including the two inner curves.
+    \fill[blue!12,even odd rule] (0,0) ellipse (3.4 and 1.15)
+        (-1.5,0) ellipse (0.86 and 0.44) (1.5,0) ellipse (0.68 and 0.38);
+    \draw[blue!70!black,thick] (0,0) ellipse (3.4 and 1.15);
+    \draw[blue!70!black,thick,->] ({3.4*cos(70)},{1.15*sin(70)})
+        arc[start angle=70,end angle=110,x radius=3.4,y radius=1.15];
+    \node[above] at (0,1.15) {$C_1$};
+    \foreach \cx/\rx/\ry/\name in {-1.5/0.86/0.44/2,1.5/0.68/0.38/3} {
+        \draw[orange!85!black,thick] (\cx,0) ellipse[x radius=\rx,y radius=\ry];
+        \draw[orange!85!black,thick,->] ({\cx + \rx*cos(60)},{\ry*sin(60)})
+            arc[start angle=60,end angle=120,x radius=\rx,y radius=\ry];
+        \node at (\cx,-0.03) {$C_{\name}$};
+    }
+    \node at (0,0.34) {$\mathcal{D}$};
+\end{tikzpicture}\par}
+
+\begin{sol}
+The positive boundary is $C_1 - C_2 - C_3$, where a minus sign means reverse the curve. Hence
+\[
+    \iint_{\mathcal{D}}\operatorname{curl}_z\vv{F}\,\dd{A}
+    = \oint_{C_1}\vv{F}\cdot\dd{\vv{r}}
+    - \oint_{C_2}\vv{F}\cdot\dd{\vv{r}}
+    - \oint_{C_3}\vv{F}\cdot\dd{\vv{r}}.
+\]
+\end{sol}
+
+\begin{example}
+\textbf{Vortex circulation.} For $\vv{F} = \ang{-y,x}/(x^2 + y^2)$, we have $Q_x = P_y$ away from the origin. A simple closed curve $C$ with the origin outside has zero circulation by Green's theorem. If $C$ encloses the origin, remove a small disk of radius $\varepsilon$ centered there. For counterclockwise $C$ and $C_\varepsilon$,
+\[
+    0 = \oint_C\vv{F}\cdot\dd{\vv{r}}
+      - \oint_{C_\varepsilon}\vv{F}\cdot\dd{\vv{r}}.
+\]
+On $C_\varepsilon$, take $\vv{r}(t) = \varepsilon\ang{\cos t,\sin t}$, $0\le t\le 2\pi$. Then $\vv{F}(\vv{r}(t))\cdot\vv{r}'(t) = 1$, so $C$ has circulation $2\pi$ counterclockwise and $-2\pi$ clockwise.
+\end{example}
+
+For any piecewise smooth closed curve avoiding the origin, $\vv{F}\cdot\dd{\vv{r}} = \dd{\theta}$ along a continuous polar angle. The circulation is $2\pi$ times the signed winding number about the origin.
+
+\newpage
+\subsection{Green's Theorem in Flux Form}
+
+\begin{theorem}{Green's Theorem in Flux Form}{green_flux}
+Let $\mathcal{D}$ be a bounded plane region with piecewise smooth boundary and let $\vv{F} = \ang{P,Q}$ be $C^1$ on an open set containing $\overline{\mathcal{D}}$. With $\vv{n}$ the outward unit normal along $\partial\mathcal{D}$,
+\[
+    \boxed{\oint_{\partial\mathcal{D}}\vv{F}\cdot\vv{n}\,\dd{s}
+    = \iint_{\mathcal{D}}\operatorname{div}\vv{F}\,\dd{A}},\qquad
+    \operatorname{div}\vv{F} = P_x + Q_y.
+\]
+Along a hole boundary, outward points from $\mathcal{D}$ into the hole.
+\end{theorem}
+
+\textbf{Derivation.} Rotate the positive unit tangent clockwise by $90^\circ$ to obtain the outward normal. In a parametrization $\vv{r}(t) = \ang{x(t),y(t)}$, this gives
+\[
+    \vv{n}\,\dd{s} = \ang{y'(t),-x'(t)}\dd{t},\qquad
+    \vv{F}\cdot\vv{n}\,\dd{s} = P\,\dd{y} - Q\,\dd{x}.
+\]
+Apply the circulation form to $\ang{-Q,P}$, whose scalar curl is $P_x + Q_y$.
+
+\begin{problem}{Outward Flux Across the Unit Circle}{green_flux_unit_circle}
+Find the outward flux of $\vv{F} = \ang{x^3,y^3 + y}$ across $x^2 + y^2 = 1$.
+\end{problem}
+\begin{sol}
+The divergence is $3x^2 + 3y^2 + 1 = 3r^2 + 1$. With $\mathcal{D}$ the unit disk, the flux is
+\[
+    \iint_{\mathcal{D}}(3x^2 + 3y^2 + 1)\,\dd{A}
+    = 2\pi\int_0^1 (3r^2 + 1)r\,\dd{r}
+    = 2\pi\left(\frac34 + \frac12\right)
+    = \boxed{\frac{5\pi}{2}}.
+\]
+\end{sol}
+
+\textbf{Local flux and circulation.} For a disk $D_\varepsilon$ of radius $\varepsilon$ centered at $p$, Green's theorem and continuity give
+\begin{align*}
+    \operatorname{div}\vv{F}(p)
+    &= \lim_{\varepsilon\to 0^+}\frac{1}{\pi\varepsilon^2}
+        \oint_{\partial D_\varepsilon}\vv{F}\cdot\vv{n}\,\dd{s},\\
+    \operatorname{curl}_z\vv{F}(p)
+    &= \lim_{\varepsilon\to 0^+}\frac{1}{\pi\varepsilon^2}
+        \oint_{\partial D_\varepsilon}\vv{F}\cdot\dd{\vv{r}}.
+\end{align*}
+These are the local densities of outward flux and counterclockwise circulation.

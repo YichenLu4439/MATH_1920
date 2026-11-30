@@ -1,0 +1,264 @@
+\section{Stokes' Theorem}
+% Based on Class 36, Section 18.2 of the lecture handout.
+
+\subsection{Surface Boundary and Orientation}
+
+\begin{definition}{Boundary of a Surface}{stokes_surface_boundary}
+The boundary $\partial S$ is the collection of edges of the surface $S$. A disk has one boundary circle, a cylinder without its caps has two, and a sphere or torus has empty boundary. The side of a cone from its tip to a circular rim has one boundary circle.
+\end{definition}
+
+The \textbf{right-hand rule} gives the boundary direction. Point your right thumb along the surface normal $\vv{n}$ and curl your fingers around a small patch at the edge. If $\vv{\nu}$ is tangent to $S$, perpendicular to the edge, and pointing out of $S$, the induced unit tangent is
+\[
+    \vv{T} = \vv{n} \times \vv{\nu}.
+\]
+Walking along $\vv{T}$ with your head pointing along $\vv{n}$ keeps the surface on your left. Reversing $\vv{n}$ reverses each boundary direction.
+
+{\centering
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.94]
+    % For an outward-oriented cylinder, the top rim is clockwise from above.
+    \fill[blue!12] (-1.45,1.43) -- (-1.45,0)
+        arc[start angle=180,end angle=360,x radius=1.45,y radius=0.32]
+        -- (1.45,1.43) arc[start angle=0,end angle=-180,x radius=1.45,y radius=0.32] -- cycle;
+    \draw[gray!70] (-1.45,0) -- (-1.45,1.43) (1.45,0) -- (1.45,1.43);
+    \foreach \height in {0,1.43} {
+        \draw[red!70!black,dashed] (1.45,\height)
+            arc[start angle=0,end angle=180,x radius=1.45,y radius=0.32];
+        \draw[red!70!black,thick] (-1.45,\height)
+            arc[start angle=180,end angle=360,x radius=1.45,y radius=0.32];
+    }
+    \draw[red!70!black,thick,->] ({1.45*cos(290)},{1.43 + 0.32*sin(290)})
+        arc[start angle=290,end angle=250,x radius=1.45,y radius=0.32];
+    \draw[red!70!black,thick,->] ({1.45*cos(250)},{0.32*sin(250)})
+        arc[start angle=250,end angle=290,x radius=1.45,y radius=0.32];
+    \draw[->,blue!70!black,thick] (0,0.58) -- (0,0.10) node[right,near end] {$\vv{n}$};
+    \node[anchor=west] at (1.72,1.43) {Top rim clockwise};
+    \node[anchor=west] at (1.72,0) {Bottom rim counterclockwise};
+    \node[anchor=west,text=black!65] at (1.72,0.71) {Viewed from above};
+\end{tikzpicture}\par}
+
+\begin{theorem}{Stokes' Theorem}{stokes}
+Let $S$ be a compact, oriented, piecewise smooth surface with piecewise smooth boundary. Suppose $\vv{F}$ is $C^1$ on an open set containing $S$. Give $\partial S$ the induced direction. Then
+\[
+    \boxed{\iint_S(\nabla \times \vv{F})\cdot\dd{\vv{S}}
+    = \oint_{\partial S}\vv{F}\cdot\dd{\vv{r}}},\qquad
+    \dd{\vv{S}} = \vv{n}\,\dd{S}.
+\]
+The right-hand side adds the circulation over all boundary components.
+\end{theorem}
+
+The circulation form of Green's theorem is the special case of Stokes' theorem for an upward-oriented region in the $xy$-plane.
+
+\newpage
+\subsection{From Curl Flux to Circulation}
+
+\begin{example}
+\textbf{Lower hemisphere.} On the outward-oriented lower unit hemisphere, the surface normal at $(1,0,0)$ is $\vv{i}$ and the outward tangent within the surface is $\vv{k}$, along increasing $z$. Then $\vv{T} = \vv{i}\times\vv{k} = -\vv{j}$. The equator runs \textbf{clockwise} as viewed from above.
+\end{example}
+
+\begin{problem}{Curl Flux Through a Truncated Sphere}{stokes_truncated_sphere}
+Let $\vv{F} = \ang{-y,x,xyz}$ and let $S$ be the part of $x^2 + y^2 + z^2 = 25$ with $z\le 4$. The normal at $(0,0,-5)$ is $-\vv{k}$. Evaluate the flux of $\nabla \times \vv{F}$ through $S$.
+\end{problem}
+\begin{sol}
+The specified normal orients the sphere outward. The boundary lies at $z = 4$ and has radius $\sqrt{25 - 16} = 3$. At $(3,0,4)$ the outward surface normal and outward tangent within the surface are
+\[
+    \vv{n} = \frac15\ang{3,0,4},\qquad
+    \vv{\nu} = \frac15\ang{-4,0,3},\qquad
+    \vv{n} \times \vv{\nu} = -\vv{j}.
+\]
+Choose the clockwise parametrization $\vv{r}(t) = \ang{3\cos t,-3\sin t,4}$, $0\le t\le 2\pi$. Since $z$ is constant on the boundary, the $xyz$ component contributes zero. The circulation integrand is
+\[
+    \vv{F}(\vv{r}(t))\cdot\vv{r}'(t) = -9\sin^2 t - 9\cos^2 t = -9.
+\]
+Stokes' theorem gives
+\[
+    \iint_S(\nabla \times \vv{F})\cdot\dd{\vv{S}}
+    = \int_0^{2\pi}(-9)\,\dd{t} = \boxed{-18\pi}.
+\]
+\end{sol}
+
+\textbf{Choosing a spanning surface.} Stokes' theorem gives the same curl flux on two surfaces inducing the same oriented boundary. Here the disk at $z = 4$ with normal $-\vv{k}$ also gives $-2(9\pi) = -18\pi$, since the curl has $z$-component $2$.
+
+\newpage
+\subsection{From Circulation to Curl Flux}
+
+\begin{problem}{A Circle in the $yz$-Plane}{stokes_yz_circle}
+Let $C$ be the circle $y^2 + z^2 = 1$ in the plane $x = 0$, oriented clockwise as viewed from the positive $x$-axis. For $\vv{F} = \ang{y^2,e^{y^2} - z,y + \sin(z^2)}$, evaluate $\oint_C\vv{F}\cdot\dd{\vv{r}}$.
+\end{problem}
+\begin{sol}
+Span $C$ by the unit disk $D$ in the $yz$-plane with normal $-\vv{i}$, which induces the given clockwise direction. For $\vv{F} = \ang{P,Q,R}$, the $x$-component of the curl is $R_y - Q_z = 1 - (-1) = 2$. Thus
+\[
+    \oint_C\vv{F}\cdot\dd{\vv{r}}
+    = \iint_D(\nabla \times \vv{F})\cdot(-\vv{i})\,\dd{S}
+    = -2\operatorname{area}(D) = \boxed{-2\pi}.
+\]
+\end{sol}
+
+\subsection{Comparing Fluxes with Stokes' Theorem}
+
+\begin{problem}{An Upward Disk and Hemisphere}{stokes_disk_hemisphere}
+Compare the flux of $\vv{F} = \vv{k}$ through the upward unit disk in the $xy$-plane and the outward upper unit hemisphere.
+\end{problem}
+\begin{sol}
+The disk has flux $\pi$. On the hemisphere the equator also runs counterclockwise from above. The given field is the curl of $\vv{A} = \tfrac12\ang{-y,x,0}$. By Stokes' theorem both fluxes equal the circulation of $\vv{A}$ along the same oriented equator. Hence the hemisphere flux is also $\boxed{\pi}$.
+\end{sol}
+
+% Based on Class 37, Section 18.2 of the lecture handout.
+\newpage
+\begin{problem}{Flux Through a Cone}{stokes_cone_flux}
+Let $h > 0$. The lateral surface of the cone is parametrized by
+\[
+    \vv{G}(r,\theta) = \ang{r\cos\theta,r\sin\theta,h - hr},
+    \qquad 0 \le r \le 1,\quad 0 \le \theta \le 2\pi.
+\]
+Find the flux of $\vv{F} = \vv{k}$ through $S$ with the upward orientation.
+\end{problem}
+\begin{sol}
+The area vector points upward for $r > 0$ and has $z$-component $r$.
+\[
+    \vv{G}_r \times \vv{G}_\theta = r\ang{h\cos\theta,h\sin\theta,1}.
+\]
+The parametrization degenerates only at the apex, which has zero area. Thus
+\[
+    \iint_S \vv{F}\cdot\dd{\vv{S}}
+    = \int_0^{2\pi}\int_0^1 r\,\dd{r}\,\dd{\theta}
+    = \boxed{\pi}.
+\]
+The answer is the area of the cone's projection onto the $xy$-plane. Equivalently, since $\vv{k} = \nabla \times \bigl(\tfrac12\ang{-y,x,0}\bigr)$, we may replace the cone by the upward unit disk. Both induce a counterclockwise rim. The downward flux is $-\pi$.
+\end{sol}
+
+\subsection{Recovering Green's Theorem}
+
+Let $D$ be a region in the $xy$-plane, oriented by $\vv{k}$. Extend the planar field $\ang{P,Q}$ to $\vv{F} = \ang{P,Q,0}$, with $P$ and $Q$ independent of $z$. Along $\partial D$ the line element is $\ang{\dd{x},\dd{y},0}$, and $(\nabla \times \vv{F})\cdot\vv{k} = Q_x - P_y$. Stokes' theorem gives
+\[
+    \oint_{\partial D} P\,\dd{x} + Q\,\dd{y}
+    = \iint_D (Q_x - P_y)\,\dd{A}.
+\]
+The upward normal makes the outer boundary counterclockwise and the boundary of each hole clockwise, as viewed from above.
+
+\newpage
+\subsection{Curl as Circulation per Unit Area}
+
+Let $D_\varepsilon$ be the disk of radius $\varepsilon$ centered at $\vv{p}$ in the plane perpendicular to a fixed unit vector $\vv{n}$. Orient the disk by $\vv{n}$ and its boundary by the right-hand rule. If $\vv{F}$ is $C^1$ near $\vv{p}$, then Stokes' theorem gives
+\[
+    \frac{1}{\pi\varepsilon^2}
+    \oint_{\partial D_\varepsilon}\vv{F}\cdot\dd{\vv{r}}
+    = \frac{1}{\pi\varepsilon^2}
+    \iint_{D_\varepsilon}(\nabla \times \vv{F})\cdot\vv{n}\,\dd{S}.
+\]
+The right side is an average. By continuity, it tends to the value at the center as the disk shrinks.
+\[
+    \boxed{(\nabla \times \vv{F})(\vv{p})\cdot\vv{n}
+    = \lim_{\varepsilon\to 0^+}
+    \frac{1}{\pi\varepsilon^2}
+    \oint_{\partial D_\varepsilon}\vv{F}\cdot\dd{\vv{r}}}.
+\]
+The component of curl along $\vv{n}$ measures the signed circulation per unit area in the plane perpendicular to $\vv{n}$. A positive value means positive circulation around sufficiently small loops of this form.
+
+\begin{example}
+For $\vv{F} = \ang{\cos z,\sin z,0}$, only the $z$-derivatives contribute to the curl.
+\[
+    \nabla \times \vv{F}
+    = \ang{-\partial_z(\sin z),\partial_z(\cos z),0}
+    = \ang{-\cos z,-\sin z,0} = -\vv{F}.
+\]
+\end{example}
+
+\subsection{Vector Potentials}
+
+\begin{definition}{Vector Potential}{stokes_vector_potential}
+A vector field $\vv{A}$ is a \textbf{vector potential} for $\vv{F}$ if
+\[
+    \vv{F} = \nabla \times \vv{A}.
+\]
+\end{definition}
+
+In the preceding example, $\nabla \times (-\vv{F}) = \vv{F}$, so $-\vv{F}$ is a vector potential for $\vv{F}$.
+
+\newpage
+\begin{theorem}{Flux of a Field with a Vector Potential}{stokes_vector_potential_flux}
+Suppose $\vv{F} = \nabla \times \vv{A}$ and $\vv{A}$ is $C^1$ near the surfaces in question. If $S_1$ and $S_2$ induce the same oriented boundary $C$, applying Stokes' theorem to each surface gives
+\[
+    \iint_{S_1}\vv{F}\cdot\dd{\vv{S}}
+    = \oint_C \vv{A}\cdot\dd{\vv{r}}
+    = \iint_{S_2}\vv{F}\cdot\dd{\vv{S}}.
+\]
+For a closed oriented surface $S$, the boundary is empty, so
+\[
+    \oiint_S \vv{F}\cdot\dd{\vv{S}} = 0.
+\]
+\end{theorem}
+
+\begin{example}
+\textbf{Outward upper and lower hemispheres.} The upper hemisphere induces a counterclockwise equator as viewed from above, and the lower hemisphere induces a clockwise equator. If $\vv{F}$ has a vector potential on a neighborhood of the unit sphere, the two outward fluxes sum to zero.
+\[
+    \iint_{S_{\mathrm{upper}}}\vv{F}\cdot\dd{\vv{S}}
+    = -\iint_{S_{\mathrm{lower}}}\vv{F}\cdot\dd{\vv{S}}.
+\]
+For $\vv{F} = \vv{k}$, the fluxes are $\pi$ and $-\pi$, respectively.
+\end{example}
+
+{\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+    % The solid half of each projected equator is nearest the viewer.
+    \foreach \shift/\side/\labeltext in {0/1/Upper,4.5/-1/Lower} {
+        \begin{scope}[xshift=\shift cm]
+            \draw[blue!65!black,thick] (-1.05,0) arc[
+                start angle=180,end angle=0,x radius=1.05,y radius={0.96*\side}];
+            \draw[red!70!black,dashed] (1.05,0)
+                arc[start angle=0,end angle=180,x radius=1.05,y radius=0.27];
+            \draw[red!70!black,thick] (-1.05,0)
+                arc[start angle=180,end angle=360,x radius=1.05,y radius=0.27];
+            \draw[blue!65!black,thick,->] (0,{0.96*\side}) -- (0,{1.40*\side})
+                node[right,midway] {$\vv{n}$};
+            \node at (0,-1.70) {\labeltext};
+        \end{scope}
+    }
+    % Seen from above, the upper rim runs left to right on the near side.
+    \draw[red!70!black,thick,->] ({1.05*cos(247)},{0.27*sin(247)})
+        arc[start angle=247,end angle=278,x radius=1.05,y radius=0.27];
+    \begin{scope}[xshift=4.5cm]
+        \draw[red!70!black,thick,->] ({1.05*cos(293)},{0.27*sin(293)})
+            arc[start angle=293,end angle=262,x radius=1.05,y radius=0.27];
+    \end{scope}
+\end{tikzpicture}\par}
+
+The closed-surface formula also gives a test for vector potentials. The field $\ang{x,y,z}$ equals the outward unit normal on the unit sphere, so its flux is $4\pi$. It cannot have a vector potential on a neighborhood of the whole sphere.
+
+\newpage
+\subsection{Divergence of a Curl}
+
+If $\vv{A} = \ang{P,Q,R}$ is $C^2$, then
+\[
+    \begin{aligned}
+        \nabla\cdot(\nabla \times \vv{A})
+        &= \partial_x(R_y - Q_z) + \partial_y(P_z - R_x)
+            + \partial_z(Q_x - P_y) \\
+        &= 0.
+    \end{aligned}
+\]
+The mixed partial derivatives cancel in pairs. Thus $\nabla\cdot\vv{F} = 0$ is a necessary condition for $\vv{F}$ to have a $C^2$ vector potential.
+
+\subsection{Finding and Modifying Vector Potentials}
+
+\begin{problem}{Which Fields Have Vector Potentials?}{stokes_vector_potential_fields}
+Determine which of the following fields on $\mathbb{R}^3$ have vector potentials.
+\[
+    \vv{F}_1 = \ang{0,1,0},\qquad
+    \vv{F}_2 = \ang{0,y,0},\qquad
+    \vv{F}_3 = \ang{y,0,0}.
+\]
+\end{problem}
+\begin{sol}
+\begin{enumerate}
+    \item $\vv{F}_1$ has the vector potential $\vv{A}_1 = \ang{z,0,0}$, since the second component of the curl is $\partial_z z = 1$, and the others vanish.
+    \item $\vv{F}_2$ has divergence $\partial_y y = 1$. Its outward flux through the unit cube $[0,1]^3$ is also $1$, coming entirely from the face $y = 1$. Either test rules out a smooth vector potential.
+    \item $\vv{F}_3$ has the vector potential $\vv{A}_3 = \ang{0,0,\tfrac12 y^2}$, since the first component of the curl is $\partial_y(\tfrac12 y^2) = y$, and the others vanish.
+\end{enumerate}
+\end{sol}
+
+\textbf{Nonuniqueness.} For any $C^2$ scalar function $\phi$, adding $\nabla\phi$ to a vector potential leaves its curl unchanged.
+\[
+    \nabla \times (\vv{A} + \nabla\phi)
+    = \nabla \times \vv{A}.
+\]
+For instance, with $\phi(x,y,z) = x^2$, the fields $\ang{z,0,0}$ and $\ang{z + 2x,0,0}$ are both vector potentials for $\ang{0,1,0}$. Their difference $\ang{2x,0,0}$ varies with $x$.

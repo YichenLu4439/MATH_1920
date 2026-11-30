@@ -11,3 +11,7 @@
 *.synctex.gz
 *.auxlock
 .DS_Store
+
+figures
+.venv
+.idea

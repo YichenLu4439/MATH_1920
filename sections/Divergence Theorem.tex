@@ -1,0 +1,134 @@
+\section{Divergence Theorem}
+% Based on Class 38, Section 18.3 of the lecture handout.
+
+\textbf{Warmup.} Since $\nabla \times \nabla(x^2) = \vv{0}$, the potentials $\vv{A}$ and $\vv{A} + \nabla(x^2)$ have the same curl. Their difference $\ang{2x,0,0}$ varies with $x$.
+
+\subsection{Divergence and Outward Flux}
+
+\begin{definition}{Divergence}{divergence_definition}
+The \textbf{divergence} of $\vv{F} = \ang{P,Q,R}$ is the scalar field
+\[
+    \operatorname{div}\vv{F} = \nabla \cdot \vv{F}
+    = \pdv{P}{x} + \pdv{Q}{y} + \pdv{R}{z}.
+\]
+\end{definition}
+
+\begin{theorem}{Divergence Theorem}{divergence_theorem}
+Let $W$ be a bounded solid with piecewise smooth boundary $\partial W$, oriented by the outward unit normal $\vv{n}$. If $\vv{F}$ is $C^1$ on a neighborhood of the closure of $W$, then
+\[
+    \boxed{\oiint_{\partial W} \vv{F} \cdot \dd{\vv{S}}
+    = \iiint_W \nabla \cdot \vv{F}\,\dd{V}},
+    \qquad \dd{\vv{S}} = \vv{n}\,\dd{S}.
+\]
+\end{theorem}
+
+\begin{problem}{Outward Flux Through a Cube}{divergence_cube}
+Find the outward flux of $\vv{F} = \ang{x^2,2y,e^z + x^2\cos y}$ through the boundary of $W = [-1,1]^3$.
+\end{problem}
+\begin{sol}
+The divergence is $2x + 2 + e^z$. The $2x$ term integrates to zero by symmetry, and the $xy$-cross-section has area $4$ for each $z$. Therefore,
+\[
+    \oiint_{\partial W} \vv{F} \cdot \dd{\vv{S}}
+    = \iiint_W (2x + 2 + e^z)\,\dd{V}
+    = 16 + 4\int_{-1}^1 e^z\,\dd{z}
+    = \boxed{16 + 4(e - e^{-1})}.
+\]
+\end{sol}
+
+\newpage
+\subsection{Boundary of a Solid}
+
+For the solids below, set each defining inequality to equality and keep the other constraints. On a regular level surface $g = 0$ with the solid on the side $g \le 0$, $\nabla g$ points outward.
+
+\begin{problem}{Boundaries and Outward Normals}{divergence_boundaries}
+Describe the boundary pieces and outward orientations of the following solids. Write $\vv{r} = \ang{x,y,z}$ and $r = \sqrt{x^2 + y^2}$.
+\begin{enumerate}
+    \item The ball $\lVert \vv{r}\rVert^2 \le 4$.
+    \item The solid cone $r \le z \le 4$.
+    \item The spherical shell $1 \le \lVert \vv{r}\rVert^2 \le 4$.
+\end{enumerate}
+\end{problem}
+\begin{sol}
+\begin{enumerate}
+    \item The sphere $\lVert \vv{r}\rVert = 2$ has outward normal $\vv{r}/2$.
+    \item The cap $z = 4$, $r \le 4$, has outward normal $\vv{k}$. The lateral cone $z = r$, $0 < z \le 4$, has outward normal
+    \[
+        \vv{n} = \frac{1}{\sqrt{2}}\ang{x/r,y/r,-1},
+    \]
+    obtained from $\nabla(r - z)$. The cap and the side meet along the rim. The apex has zero surface area.
+    \item The outer sphere $\lVert \vv{r}\rVert = 2$ has normal $\vv{r}/2$. The inner sphere $\lVert \vv{r}\rVert = 1$ has normal $-\vv{r}$, pointing into the cavity.
+\end{enumerate}
+\end{sol}
+
+{\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+    % The solid cone includes both the cap and the lateral surface.
+    \filldraw[fill=blue!9,draw=blue!65!black] (-1.30,1.67) -- (0,0) -- (1.30,1.67) -- cycle;
+    \filldraw[fill=blue!19,draw=blue!65!black] (0,1.67) ellipse (1.30 and 0.27);
+    \draw[->,thick,red!70!black] (0,1.67) -- (0,2.35) node[above] {$\vv{k}$};
+    \draw[->,thick,red!70!black] (0.91,1.17) -- (1.48,0.72) node[right] {$\vv{n}$};
+    \node[right] at (1.30,1.67) {$z = 4$};
+    \node[below=3pt] at (0,0) {Solid cone};
+
+    % A central cross-section shows the normal pointing into the cavity.
+    \begin{scope}[xshift=5.8cm,yshift=1.16cm]
+        \fill[blue!13,even odd rule] (0,0) circle (1.13) (0,0) circle (0.56);
+        \draw[blue!65!black] (0,0) circle (1.13) (0,0) circle (0.56);
+        \draw[->,thick,red!70!black] (1.13,0) -- (1.79,0) node[right] {$\vv{n}_{\mathrm{outer}}$};
+        \draw[->,thick,red!70!black] (-0.56,0) -- (-0.08,0);
+        \draw[gray!75,thin] (-0.37,0.06) -- (-0.18,0.35);
+        \node[red!70!black,above right,inner sep=1pt] at (-0.18,0.35) {$\vv{n}_{\mathrm{inner}}$};
+        \node[below=4pt,align=center] at (0,-1.13) {Spherical shell\\(cross-section)};
+    \end{scope}
+\end{tikzpicture}\par}
+
+\newpage
+\subsection{From a Volume Integral to Flux}
+
+For the radial field $\vv{F} = \ang{x,y,z}$, $\nabla \cdot \vv{F} = 3$, so the outward flux through $\partial W$ is $3\operatorname{Vol}(W)$ for any solid $W$ satisfying the theorem's hypotheses.
+
+\begin{problem}{Using a Cone's Cap}{divergence_cone}
+Let $W$ be the solid cone $\sqrt{x^2 + y^2} \le z \le 4$ and $\vv{F} = \ang{x,y,z}$. Evaluate $\iiint_W \nabla \cdot \vv{F}\,\dd{V}$ by computing the outward flux through $\partial W$.
+\end{problem}
+\begin{sol}
+On the lateral cone, $z = r$ and
+\[
+    \vv{F} \cdot \vv{n}
+    = \frac{1}{\sqrt{2}}\left(\frac{x^2 + y^2}{r} - z\right)
+    = \frac{r - z}{\sqrt{2}} = 0.
+\]
+On the cap, $\vv{n} = \vv{k}$ and $\vv{F} \cdot \vv{n} = 4$. Its radius is $4$, so
+\[
+    \iiint_W \nabla \cdot \vv{F}\,\dd{V}
+    = \oiint_{\partial W}\vv{F} \cdot \dd{\vv{S}}
+    = 0 + 4(16\pi) = \boxed{64\pi}.
+\]
+\end{sol}
+
+\textbf{Open surfaces.} If a surface $S$ can be capped by $T$ to form $\partial W$, first orient both pieces outward. Then
+\[
+    \iint_S \vv{F} \cdot \dd{\vv{S}}
+    = \iiint_W \nabla \cdot \vv{F}\,\dd{V}
+    - \iint_T \vv{F} \cdot \dd{\vv{S}}.
+\]
+If the requested orientation on $S$ is inward, reverse the sign. The field must be $C^1$ throughout the solid and near its boundary. An interior singularity prevents direct use of the theorem on that solid. If the singular part can be excised, include the flux through the new inner boundary.
+
+\newpage
+\subsection{Divergence as Outward Flux per Unit Volume}
+
+Let $B_\varepsilon$ be the ball of radius $\varepsilon$ centered at $\vv{p}$. For a $C^1$ field near $\vv{p}$, the Divergence Theorem gives
+\[
+    \frac{1}{\operatorname{Vol}(B_\varepsilon)}
+    \oiint_{\partial B_\varepsilon} \vv{F} \cdot \dd{\vv{S}}
+    =
+    \frac{1}{\operatorname{Vol}(B_\varepsilon)}
+    \iiint_{B_\varepsilon} \nabla \cdot \vv{F}\,\dd{V}.
+\]
+The right-hand side is the average divergence over the ball. By continuity, this average tends to the divergence at the center as the ball shrinks.
+\[
+    \boxed{(\nabla \cdot \vv{F})(\vv{p})
+    = \lim_{\varepsilon \to 0^+}
+    \frac{1}{\operatorname{Vol}(B_\varepsilon)}
+    \oiint_{\partial B_\varepsilon} \vv{F} \cdot \dd{\vv{S}}}.
+\]
+Positive divergence means that more flows out than in across sufficiently small spheres centered at $\vv{p}$. Negative divergence means net inward flux. If $\nabla \cdot \vv{F} = 0$ throughout a solid, the total outward flux through its boundary is zero.
